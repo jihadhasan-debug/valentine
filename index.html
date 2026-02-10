@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise for My Love</title>
+<style>
+body {
+  background-color: #f0f8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+}
+.balloon {
+  width: 100px;
+  height: 150px;
+  background-color: #ff69b4;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: relative;
+  cursor: pointer;
+  margin: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background-color: #000;
+  transform: translateX(-50%);
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+.popped {
+  display: none;
+}
+.reveal {
+  display: none;
+  position: absolute;
+  text-align: center;
+}
+.reveal img {
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+.note {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #ff1493;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Balloons -->
+<div class="balloon" id="balloon1"></div>
+<div class="reveal" id="reveal1">
+  <img src="images/pic1.jpg" alt="Our Picture">
+</div>
+
+<div class="balloon" id="balloon2"></div>
+<div class="reveal" id="reveal2">
+  <img src="images/pic2.jpg" alt="Our Picture">
+</div>
+
+<div class="balloon" id="balloon3"></div>
+<div class="reveal" id="reveal3">
+  <img src="images/pic3.jpg" alt="Our Picture">
+</div>
+
+<div class="balloon" id="balloon4"></div>
+<div class="reveal" id="reveal4">
+  <img src="images/pic4.jpg" alt="Our Picture">
+  <div class="note">
+  💕 Happy Valentine’s Day, Taiyeba! 🌹<br>
+  Love is worth celebrating every day, but today is a special reminder of how deeply you are cherished. You bring light, warmth, and happiness wherever you go, and being able to share this day with you is a gift I’ll never take for granted. May our journey together be filled with laughter, tenderness, and countless beautiful memories. Here’s to love in its truest, most magical form. 💖
+  </div>
+</div>
+
+<div class="balloon" id="balloon5"></div>
+<div class="reveal" id="reveal5">
+  <img src="images/pic5.jpg" alt="Our Picture">
+</div>
+
+<div class="balloon" id="balloon6"></div>
+<div class="reveal" id="reveal6">
+  <img src="images/pic6.jpg" alt="Our Picture">
+</div>
+
+</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://youtu.be/NQp3cbSkqbo?si=jzL-0GHKwq1Ew9yd" type="audio/mpeg">
+</audio>
+
+<script>
+// Balloon pop function
+function popBalloon(balloonId) {
+  const balloon = document.getElementById(balloonId);
+  const reveal = document.getElementById('reveal' + balloonId.slice(-1));
+
+  balloon.classList.add('popped');
+  reveal.style.display = 'block';
+  reveal.style.left = balloon.offsetLeft + 'px';
+  reveal.style.top = balloon.offsetTop + 'px';
+
+  balloon.style.transition = 'transform 0.5s';
+  balloon.style.transform = 'scale(1.5)';
+  setTimeout(() => {
+    balloon.style.display = 'none';
+  }, 500);
+}
+
+// Add click listeners
+for (let i = 1; i <= 6; i++) {
+  const balloon = document.getElementById('balloon' + i);
+  balloon.addEventListener('click', () => popBalloon('balloon' + i));
+}
+</script>
+</body>
+</html>
